@@ -51,6 +51,10 @@ button{display:inline-flex;align-items:center;justify-content:center}
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   transition:color .22s,background-color .22s;
 }
+@media(max-width:800px),(pointer:coarse){
+  /* Keep moving video frames out of the fixed header's blur pass. */
+  .site-bar{--bar-fill:white;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 .bar-inner{
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   width:min(90%,1320px);height:clamp(60px,8svh,76px);margin:auto;
