@@ -5,8 +5,7 @@
   const viewer=one('#clip-viewer'),full=one('#clip-full');
   const mobile=matchMedia('(max-width: 800px), (pointer: coarse)');
   const previews=[],onScreen=new Set();
-  const limit=2;
-  let queue=[],active=[],settleTimer;
+  let settleTimer;
   let current,group;
   // The local Python preview serves whole files without byte ranges.
   // A Blob gives its native controls a seekable source, including loop resets.
@@ -39,60 +38,36 @@
     if(controller.signal.aborted)return;
     requests.delete(video);
     video.src=source;
-    if(video===full||(!settleTimer&&active.includes(video)))video.play().catch(()=>{});
+    if(video===full||(onScreen.has(video)&&canPreview()))video.play().catch(()=>{});
   }
 
-  // Favor the large lead tile and the row nearest the center. Only read
-  // geometry once scrolling has settled, never from the scroll handler.
-  function rankedVisible(){
-    if(!onScreen.size)return [];
-    const top=one('.site-bar').getBoundingClientRect().bottom;
-    const center=(top+innerHeight)/2;
-    const ranked=[];
-    for(const video of onScreen){
-      const box=video.getBoundingClientRect();
-      const visible=Math.min(box.bottom,innerHeight)-Math.max(box.top,top);
-      if(visible<box.height*.5)continue;
-      ranked.push({video,score:Math.abs(box.top+box.height/2-center)-visible});
-    }
-    return ranked.sort((a,b)=>a.score-b.score).map(item=>item.video);
+  function canPreview(){
+    return !settleTimer&&!document.hidden&&!motion.matches&&!one('dialog[open]');
   }
-  function playQueue(){
-    active=mobile.matches?queue.slice(0,limit):queue;
+  function syncWall(){
+    if(settleTimer)return;
+    const playing=canPreview();
     for(const video of previews){
-      if(active.includes(video))continue;
-      if(!video.paused)video.pause();
-      if(mobile.matches&&(video.hasAttribute('src')||requests.has(video)))release(video);
-    }
-    for(const video of active){
-      video.loop=!mobile.matches||queue.length<=limit;
+      if(!playing||!onScreen.has(video)){
+        if(!video.paused)video.pause();
+        if(mobile.matches&&!onScreen.has(video)&&(video.hasAttribute('src')||requests.has(video)))release(video);
+        continue;
+      }
       if(requests.has(video))continue;
       if(!video.hasAttribute('src'))load(video,video.dataset.loop);
       else if(video.paused)video.play().catch(()=>{});
     }
   }
-  function rotatePreview({currentTarget:video}){
-    if(settleTimer||!mobile.matches||!active.includes(video)||queue.length<=limit)return;
-    queue.splice(queue.indexOf(video),1);
-    queue.push(video);
-    playQueue();
-  }
-  function syncWall(){
-    if(settleTimer)return;
-    if(document.hidden||motion.matches||one('dialog[open]'))queue=[];
-    else queue=mobile.matches?rankedVisible():[...onScreen];
-    playQueue();
-  }
   function deferPreviews(){
     if(!mobile.matches)return;
     // Keep the current frames in place during a swipe. Avoid changing
     // sources or starting new decoders as rows cross the viewport edge.
-    if(!settleTimer)active.forEach(video=>video.pause());
+    if(!settleTimer)onScreen.forEach(video=>video.pause());
     clearTimeout(settleTimer);
     settleTimer=setTimeout(()=>{
       settleTimer=undefined;
       syncWall();
-    },180);
+    },120);
   }
   const watch=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting,intersectionRatio} of entries){
@@ -100,7 +75,7 @@
       else onScreen.delete(target);
     }
     syncWall();
-  },{threshold:[0,.05,.5]});
+  },{threshold:[0,.05]});
   window.addEventListener('scroll',deferPreviews,{passive:true});
   window.addEventListener('resize',deferPreviews);
   mobile.addEventListener('change',syncWall);
@@ -155,7 +130,7 @@
       video.muted=true;
       video.defaultMuted=true;
       previews.push(video);
-      video.addEventListener('ended',rotatePreview);
+      video.loop=true;
       video.playsInline=true;
       video.disablePictureInPicture=true;
       video.tabIndex=-1;
