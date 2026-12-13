@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="GIST learns from the outcomes of robot practice to estimate success across millions of task configurations.">
+  <title>GIST — Generalizing Interaction Feedback for Success Tracking</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/robots.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="study.js"></script>
+  <script defer src="assets/rigs.js"></script>
+  <script defer src="robots.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="results.js"></script>
+  <script defer src="particles.js"></script>
+  <script defer src="signal.js"></script>
+  <script defer src="method.js"></script>
+  <script defer src="assets/shadow.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="assets/clips/catalog.js"></script>
+  <script defer src="clips.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="site-bar">
+    <div class="bar-inner">
+      <button type="button" class="chapter-toggle" aria-expanded="false" aria-controls="chapters">
+        <span>Overview</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <nav id="chapters" aria-label="Research sections">
+        <a href="#top" aria-current="location">Overview</a>
+        <a href="#overview">Problem</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#clips">Clips</a>
+      </nav>
+      <button type="button" class="pill blue paper-open" aria-haspopup="dialog" aria-controls="paper-dialog">Paper</button>
+    </div>
+  </header>
+  <main>
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-name">GIST</p>
+        <h1 id="hero-title">The information <br>was already there.</h1>
+        <p class="expansion">More Tasks, Less Signal: Generalizing Interaction Feedback<br> for Success Tracking in Adaptive Curricula</p>
+      </div>
+      <div class="stage">
+        <div class="lineup">
+          <canvas hidden id="studio" role="img" aria-label="Animated simulations of ANYmal-D walking, running and jumping, SharpaWave making hand gestures and Franka picking up and placing a block."></canvas>
+          <video id="robots" muted playsinline preload="metadata" poster="assets/robots.webp" src="assets/robots.mp4" aria-label="Simulation models in motion. ANYmal-D steps forward, a SharpaWave hand closes and opens, and a Franka arm reaches down."></video>
+          <a class="portrait dog" href="#results" aria-label="ANYmal-D locomotion results" data-domain="0"></a>
+          <a class="portrait hand" href="#results" aria-label="SharpaWave dexterity results" data-domain="1"></a>
+          <a class="portrait arm" href="#results" aria-label="Franka assembly results" data-domain="2"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="overview" aria-labelledby="problem-title">
+      <h2 id="problem-title"><span>More tasks.</span> <span>Less signal.</span></h2>
+      <figure class="signal-figure">
+        <figcaption class="readout">
+          <button type="button" id="signal-about" aria-haspopup="dialog" aria-controls="signal-details">
+            <span><strong id="task-count">32,000</strong> tasks</span>
+            <span><strong id="signal-count">13.39</strong> weighted outcomes per task</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M12 11v6M12 7v.3" stroke-width="2.2"/></svg>
+          </button>
+        </figcaption>
+        <canvas id="field" role="img" aria-label="The field grows from 160 to 20,000 dots. The blue fraction shrinks with the average feedback per task."></canvas>
+        <div class="signal-track" role="group" aria-label="Compare training pools">
+          <button aria-label="32,000 tasks" title="32K" aria-pressed="true"></button>
+          <button aria-label="1 million tasks" title="1M" aria-pressed="false"></button>
+          <button aria-label="4 million tasks" title="4M" aria-pressed="false"></button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="method" class="method overview" aria-labelledby="method-title">
+      <h2 id="method-title"><span>Robots learn across tasks.</span> <span>Curricula should, too.</span></h2>
+      <figure class="signal-figure">
+        <figcaption class="readout" id="map-caption">Each rollout helps <strong>GIST</strong> predict success on related tasks.</figcaption>
+        <canvas id="map" role="img" aria-label="Illustration using synthetic values. Unknown tasks start in gray on the base plane. Each rollout adds dark blue observations. Nearby estimates rise in light blue and converge on a blue wave as more evidence arrives. Height represents estimated success."></canvas>
+      </figure>
+    </section>
+
+    <section id="results" class="overview results" aria-labelledby="results-title">
+      <h2 id="results-title"><span>From thousands</span> <span>to millions.</span></h2>
+      <figure class="result-figure">
+        <figcaption id="result-caption" class="readout" aria-live="polite"></figcaption>
+        <div id="result-chart"></div>
+        <div class="result-tabs view-tabs" role="group" aria-label="Choose a robot">
+          <button type="button" aria-pressed="true" aria-controls="result-chart">Quadruped</button>
+          <button type="button" aria-pressed="false" aria-controls="result-chart">Dexterous hand</button>
+          <button type="button" aria-pressed="false" aria-controls="result-chart">Robotic arm</button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="evidence" class="overview audit" aria-labelledby="audit-title">
+      <h2 id="audit-title"><span>Same feedback.</span> <span>A clearer picture.</span></h2>
+      <figure class="result-figure">
+        <figcaption class="readout">
+          <button type="button" id="audit-about" aria-controls="audit-details" aria-haspopup="dialog">
+            <span id="audit-caption" aria-live="polite"></span>&nbsp;<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M12 11v6M12 7v.3" stroke-width="2.2"/></svg>
+          </button>
+        </figcaption>
+        <div id="audit-plot"></div>
+        <div class="audit-tabs view-tabs" role="group" aria-label="Evidence from offline experiments">
+          <button type="button" aria-pressed="true" aria-controls="audit-plot">Shadow eval</button>
+          <button type="button" aria-pressed="false" aria-controls="audit-plot">Same counts</button>
+          <button type="button" aria-pressed="false" aria-controls="audit-plot">10% replay</button>
+        </div>
+      </figure>
+    </section>
+
+    <section class="clips" id="clips" aria-label="Simulation clips">
+      <div class="reels">
+        <section id="anymal" class="reel" aria-labelledby="anymal-title">
+          <div class="reel-head"><h2 id="anymal-title">ANYmal-D</h2><span>13 terrains</span></div>
+          <div class="reel-grid"></div>
+        </section>
+        <section id="dexhand" class="reel" aria-labelledby="dexhand-title">
+          <div class="reel-head"><h2 id="dexhand-title">SharpaWave</h2><span>5 skills</span></div>
+          <div class="reel-grid"></div>
+        </section>
+        <section id="franka" class="reel" aria-labelledby="franka-title">
+          <div class="reel-head"><h2 id="franka-title">Franka</h2><span>3 clips in progress</span></div>
+          <div class="reel-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer id="credits">
+    <section id="authors" aria-labelledby="authors-title">
+      <h2 id="authors-title">Authors</h2>
+      <div class="author-list"></div>
+    </section>
+    <section id="acknowledgments" aria-labelledby="acknowledgments-title">
+      <h2 id="acknowledgments-title">Acknowledgments</h2>
+      <p></p>
+    </section>
+    <div id="research">
+      <a href="#top" class="brand">GIST</a>
+      <a href="#top" class="scroll"><span>Back to top</span><svg class="icon up"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="clip-viewer" aria-labelledby="clip-title">
+    <div class="viewer-bar">
+      <div><span id="clip-group"></span><h3 id="clip-title" aria-live="polite"></h3></div>
+      <div class="viewer-actions">
+        <button type="button" id="clip-prev" aria-label="Previous clip"><svg class="icon back"><use href="#arrow"/></svg></button>
+        <button type="button" id="clip-next" aria-label="Next clip"><svg class="icon"><use href="#arrow"/></svg></button>
+        <button type="button" class="exit" aria-label="Close" autofocus><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <video id="clip-full" controls playsinline loop muted preload="none"></video>
+  </dialog>
+
+  <dialog id="signal-details" aria-labelledby="signal-title">
+    <button class="circle exit" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    <h3 id="signal-title">One training budget.</h3>
+    <p>We ran the same 5,000 training updates in each experiment. With <b>125×</b> as many tasks, each task received about <b>1/158</b> as much recent feedback on average.</p>
+    <table>
+      <thead><tr><th>Training tasks</th><th>Feedback per task</th></tr></thead>
+      <tbody>
+        <tr><td>32,000</td><td>13.39</td></tr>
+        <tr><td>1,000,000</td><td>0.370</td></tr>
+        <tr><td>4,000,000</td><td>0.085</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Each dot represents 200 tasks. The share of blue dots tracks average feedback per task relative to the 32,000-task run. The animation connects three measured values.</p>
+    <p class="note">GIST · Table 10 · Nut threading. We count the last million outcomes, halving their weight every 200 updates, then average across tasks.</p>
+  </dialog>
+
+  <dialog id="audit-details" aria-labelledby="audit-heading">
+    <button class="circle exit" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    <h3 id="audit-heading"></h3>
+    <div id="audit-info"></div>
+  </dialog>
+
+  <dialog id="paper-dialog" aria-labelledby="paper-title">
+    <button class="circle exit" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    <p class="eyebrow">Research preview</p>
+    <h2 id="paper-title">More Tasks, Less Signal</h2>
+    <p class="subtitle">Generalizing Interaction Feedback for Success Tracking in Adaptive Curricula</p>
+    <p>A larger training pool gives a robot more to learn and fewer chances to practice each task. When we expanded nut threading from 32,000 to four million configurations under a fixed budget, mean held-out success with per-task SGS fell from 34.3% to 2.0%.</p>
+    <p>GIST updates success estimates using recent outcomes on related tasks. Under the same sampling rule, GIST achieved 35.9% and 54.6% at the two pool sizes. We also checked the estimates directly with over 750,000 frozen-policy simulation rollouts.</p>
+    <p class="note">Preliminary simulation means · 5,000 updates · 3 seeds · Table 2</p>
+    <div class="paper-actions">
+      <a id="see-comparison" href="#results">Compare results</a>
+    </div>
+  </dialog>
+</body>
+</html>
