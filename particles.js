@@ -1,12 +1,16 @@
 'use strict';
 
-// Problem and Method share a 200 × 100 grid. Assign a stable rank to the
-// 20 × 8 anchors so the same sample is visible at any viewport size.
+// 32,768 / 200 rounds to 164 anchors. Alternate 20 and 21 dots per row.
+// Anchor coordinates are even so all are retained in the 1M grid.
 function feedbackRank(i,j){
-  if(i%10!==4)return -1;
+  if(i%2||j%2)return -1;
   const row=Math.floor((j+.5)*8/100);
   if(j!==2*Math.floor((row+.5)*6.25))return -1;
-  return ((row*20+Math.floor(i/10))*97)%160;
+  const width=20+row%2;
+  const column=Math.floor((i+1)*width/200);
+  if(i!==2*Math.floor((column+.5)*100/width))return -1;
+  const index=20*row+Math.floor(row/2)+column;
+  return index*97%164;
 }
 
 // Project the same surface on both rendering paths. The GPU draws

@@ -30,8 +30,8 @@
     draw();
   }
 
-  // A 20 by 8 lattice becomes 100 by 50, then 200 by 100. These are
-  // exactly the ratios of the task pools. A subset keeps its blue color.
+  // Round each pool size to whole dots. The first 164 dots are a subset
+  // of the 100 by 50 lattice, which expands to 200 by 100.
   function surface(time,level){
     const t=time*.46;
     const mobile=width<1.5*height;

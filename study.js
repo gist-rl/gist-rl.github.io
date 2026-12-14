@@ -24,7 +24,7 @@ const study = {
       {robot:'Hand',pool:'1M',sgs:.1226,gist:.0358,auc:.938},
       {robot:'Arm',pool:'32K',sgs:.1045,gist:.0259,auc:.914},
       {robot:'Arm',pool:'1M',sgs:.2184,gist:.0248,auc:.962},
-      {robot:'Arm',pool:'4M',sgs:.0706,gist:.0050,auc:.947}
+      {robot:'Arm',pool:'4M',sgs:.0608,gist:.0071,auc:.943}
     ],
     // Table 20. Uncorrected MSE at 100%, 25%, 10% feedback retention.
     replay: {
@@ -51,7 +51,7 @@ const study = {
     },
     {
       scene:'Assembly', robot:'Franka',
-      task:'Align an M16 nut with a bolt and engage the threads. The training budget stays fixed as the pool grows from 32,000 to four million configurations.',
+      task:'Align a nut with a bolt and engage the threads. The training budget stays fixed as the pool grows from 32,768 to four million configurations.',
       evaluation:'3,456 held-out tasks', updates:'5,000', seeds:3,
       table:2, training:'32K–4M', metric:'Mean held-out success',
       pools:['32K','1M','4M'], counts:[32768,1000000,4000000],

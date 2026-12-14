@@ -71,14 +71,14 @@
       <figure class="signal-figure">
         <figcaption class="readout">
           <button type="button" id="signal-about" aria-haspopup="dialog" aria-controls="signal-details">
-            <span><strong id="task-count">32,000</strong> tasks</span>
+            <span><strong id="task-count">32,768</strong> tasks</span>
             <span><strong id="signal-count">13.39</strong> weighted outcomes per task</span>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M12 11v6M12 7v.3" stroke-width="2.2"/></svg>
           </button>
         </figcaption>
-        <canvas id="field" role="img" aria-label="The field grows from 160 to 20,000 dots. The blue fraction shrinks with the average feedback per task."></canvas>
+        <canvas id="field" role="img" aria-label="The field grows from 164 to 20,000 dots as the task pool grows from 32,768 to 4,000,000. The blue fraction shrinks with the average feedback per task."></canvas>
         <div class="signal-track" role="group" aria-label="Compare training pools">
-          <button aria-label="32,000 tasks" title="32K" aria-pressed="true"></button>
+          <button aria-label="32,768 tasks" title="32,768 tasks" aria-pressed="true"></button>
           <button aria-label="1 million tasks" title="1M" aria-pressed="false"></button>
           <button aria-label="4 million tasks" title="4M" aria-pressed="false"></button>
         </div>
@@ -181,16 +181,16 @@
   <dialog id="signal-details" aria-labelledby="signal-title">
     <button class="circle exit" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
     <h3 id="signal-title">One training budget.</h3>
-    <p>We ran the same 5,000 training updates in each experiment. With <b>125×</b> as many tasks, each task received about <b>1/158</b> as much recent feedback on average.</p>
+    <p>We ran the same 5,000 training updates in each experiment. With about <b>122×</b> as many tasks, each task received about <b>1/158</b> as much recent feedback on average.</p>
     <table>
       <thead><tr><th>Training tasks</th><th>Feedback per task</th></tr></thead>
       <tbody>
-        <tr><td>32,000</td><td>13.39</td></tr>
+        <tr><td>32,768</td><td>13.39</td></tr>
         <tr><td>1,000,000</td><td>0.370</td></tr>
         <tr><td>4,000,000</td><td>0.085</td></tr>
       </tbody>
     </table>
-    <p class="note">Each dot represents 200 tasks. The share of blue dots tracks average feedback per task relative to the 32,000-task run. The animation connects three measured values.</p>
+    <p class="note">Each dot represents about 200 tasks. The share of blue dots tracks average feedback per task relative to the 32,768-task run. The animation connects three measured values.</p>
     <p class="note">GIST · Table 10 · Nut threading. We count the last million outcomes, halving their weight every 200 updates, then average across tasks.</p>
   </dialog>
 

@@ -113,7 +113,7 @@
       body.innerHTML=`<p>GIST received task descriptions and the success and attempt counts recorded by SGS. It had no timestamps or extra attempts.</p>
         <p>AUROC measures how well GIST ranks successful rollouts above failures on tasks that SGS scored zero. SGS ties them all at 0.500 AUROC.</p>
         ${table(['Pool','SGS','GIST','AUROC'],counts.map(d=>[d.robot+' '+d.pool,fixed(d.sgs),fixed(d.gist),d.auc.toFixed(3)]))}
-        <p class="note">Table 13 · Mean over three seeds. Squared error covers the full pool. For ranking, quadruped tasks failed early and went at least 4,000 updates without a retry. Other pools use all zero-scored tasks. Arm 4M uses one 5,000-update checkpoint and two at 6,000.</p>`;
+        <p class="note">Table 13 · Mean over three seeds. Squared error covers the full pool. For ranking, quadruped tasks failed early and went at least 4,000 updates without a retry. Other pools use all zero-scored tasks. For Arm 4M, all three seeds use the 6,000-update checkpoint.</p>`;
     }else{
       body.innerHTML=`<p>We randomly masked recorded quadruped outcomes during offline replay. The robot’s training budget stayed fixed.</p>
         <p>Each dot represents 1% of the record. The chart compares GIST at 10% with three baselines at 100%. Here are the mean squared errors at every retention level.</p>
