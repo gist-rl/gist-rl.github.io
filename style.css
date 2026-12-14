@@ -262,11 +262,6 @@ h3{font-size:clamp(29px,2.7vw,41px);font-weight:600;letter-spacing:-.042em;line-
 
 .scroll{display:inline-flex;align-items:center;gap:8px}
 
-#paper-dialog{background:white;color:var(--ink);color-scheme:light}
-#paper-dialog .eyebrow{color:#58585d}
-
-#paper-dialog .note{color:#5a626d}
-
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:13px 12px;text-align:right;border-bottom:1px solid #15151520}
 th:first-child{text-align:left}
@@ -342,29 +337,46 @@ thead th{color:#545b65;font-size:14px}
 }
 
 /* Align the credits and the video gallery. */
-#credits{margin-top:clamp(48px,8svh,100px)}
-#authors{min-height:clamp(108px,20svh,230px);padding-bottom:30px}
+#credits{margin-top:clamp(48px,8svh,100px);scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+#authors{padding-bottom:clamp(30px,4.5svh,52px)}
 #authors-title{font-size:clamp(28px,min(3.45vw,5svh),48px)}
-.author-list:not(:empty){margin-top:18px;font-size:clamp(17px,1.5vw,22px);line-height:1.5}
+.author-list{
+  display:flex;flex-wrap:wrap;gap:10px clamp(20px,2.6vw,42px);
+  margin:18px 0 0;padding:0;list-style:none;
+  font-size:clamp(17px,1.6vw,23px);line-height:1.35;letter-spacing:-.025em;font-weight:500;
+}
+.author-list li{white-space:nowrap}
+#authors sup{font-size:.68em;line-height:0;vertical-align:super;font-weight:450}
+.author-list sup{margin-left:.12em}
+.author-notes{
+  display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px;
+  color:#606067;font-size:clamp(14px,1.18vw,16px);line-height:1.5;
+}
+@media(max-width:760px){
+  .author-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;font-size:clamp(15px,4.35vw,18px)}
+}
+@media(max-width:310px){
+  .author-list{grid-template-columns:1fr}
+}
 #acknowledgments{padding-bottom:clamp(34px,6svh,68px);color:#606067}
 #acknowledgments-title{font-size:clamp(18px,1.6vw,23px);font-weight:550;letter-spacing:-.025em;line-height:1.2}
-#acknowledgments p:not(:empty){margin-top:10px;font-size:16px;line-height:1.5;text-wrap:pretty}
+#acknowledgments p{margin-top:10px;font-size:clamp(15px,1.18vw,16px);line-height:1.5;text-wrap:pretty}
 #research{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;color:#3c3c42;font-size:15px;border-top:1px solid #151d2730;padding:32px 0}
 #research .brand{justify-self:start}
 #research .scroll{justify-self:end}
+@media(max-height:540px) and (orientation:landscape){
+  #credits{scroll-margin-top:calc(54px + env(safe-area-inset-top,0px))}
+  #authors{padding-bottom:20px}
+  .author-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));font-size:16px;gap:6px 12px;margin-top:12px}
+  .author-notes{margin-top:10px}
+  #acknowledgments{padding-bottom:20px}
+  #research{padding:16px 0}
+}
 @keyframes draw{from{transform:scaleX(0)}}
 
 dialog{border:none;color:white;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(2,7,13,.73);backdrop-filter:blur(8px)}
 dialog[open]{animation:appear .25s ease-out}
-#paper-dialog{padding:clamp(35px,5vw,67px);width:min(700px,94vw);max-height:90dvh;border-radius:16px}
-#paper-dialog h2{font-size:clamp(36px,4vw,54px)}
-#paper-dialog .subtitle{margin:14px 0 30px;color:#545b65;font-size:22px}
-#paper-dialog .exit{position:absolute;right:20px;top:20px;width:37px;height:37px;border-color:#18223a25;color:var(--ink);background:transparent}
-#paper-dialog .exit:hover{background:#0001}
-#paper-dialog p:not([class]){font-size:17px;line-height:1.56;margin:16px 0}
-.paper-actions{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:32px}
-#see-comparison{font-size:15px;text-decoration:underline;text-underline-offset:4px}
 @keyframes appear{from{opacity:0}}
 
 @media(max-width:970px){
@@ -390,11 +402,6 @@ dialog[open]{animation:appear .25s ease-out}
   th,td{padding:12px 3px}
   thead th{font-size:12px}
 
-  #paper-dialog{padding:52px 24px 30px}
-  #paper-dialog .eyebrow{font-size:10px;letter-spacing:.08em}
-  #paper-dialog .exit{right:12px;top:12px}
-  #paper-dialog .subtitle{font-size:19px}
-  #paper-dialog p:not([class]){font-size:16px}
 }
 @media(max-width:700px) and (min-aspect-ratio:3/4){
   .hero{padding:68px 0 0}

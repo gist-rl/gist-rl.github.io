@@ -42,7 +42,6 @@
         <a href="#evidence">Evidence</a>
         <a href="#clips">Clips</a>
       </nav>
-      <button type="button" class="pill blue paper-open" aria-haspopup="dialog" aria-controls="paper-dialog">Paper</button>
     </div>
   </header>
   <main>
@@ -141,11 +140,21 @@
   <footer id="credits">
     <section id="authors" aria-labelledby="authors-title">
       <h2 id="authors-title">Authors</h2>
-      <div class="author-list"></div>
+      <ol class="author-list" role="list">
+        <li>Chao Tang<sup>1</sup></li>
+        <li>Lijun Liu<sup>1</sup></li>
+        <li>Kaihua Tang<sup>1</sup></li>
+        <li>Donghua Zhao<sup>1†</sup></li>
+        <li>Xian-Sheng Hua<sup>1</sup></li>
+      </ol>
+      <div class="author-notes">
+        <p><sup>1</sup> Tongji University, Shanghai, China.</p>
+        <p><sup>†</sup> Corresponding author.</p>
+      </div>
     </section>
     <section id="acknowledgments" aria-labelledby="acknowledgments-title">
-      <h2 id="acknowledgments-title">Acknowledgments</h2>
-      <p></p>
+      <h2 id="acknowledgments-title">Acknowledgements</h2>
+      <p>The computations in this paper were supported by Tongji University Intelligent Computing Center.</p>
     </section>
     <div id="research">
       <a href="#top" class="brand">GIST</a>
@@ -187,17 +196,5 @@
     <div id="audit-info"></div>
   </dialog>
 
-  <dialog id="paper-dialog" aria-labelledby="paper-title">
-    <button class="circle exit" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
-    <p class="eyebrow">Research preview</p>
-    <h2 id="paper-title">More Tasks, Less Signal</h2>
-    <p class="subtitle">Generalizing Interaction Feedback for Success Tracking in Adaptive Curricula</p>
-    <p>A larger training pool gives a robot more to learn and fewer chances to practice each task. When we expanded nut threading from 32,000 to four million configurations under a fixed budget, mean held-out success with per-task SGS fell from 34.3% to 2.0%.</p>
-    <p>GIST updates success estimates using recent outcomes on related tasks. Under the same sampling rule, GIST achieved 35.9% and 54.6% at the two pool sizes. We also checked the estimates directly with over 750,000 frozen-policy simulation rollouts.</p>
-    <p class="note">Preliminary simulation means · 5,000 updates · 3 seeds · Table 2</p>
-    <div class="paper-actions">
-      <a id="see-comparison" href="#results">Compare results</a>
-    </div>
-  </dialog>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // GIST Tables 1–2. Held-out success in percent, averaged across seeds.
 const study = {
+  paperURL: '',
   methods: [
     {key:'Uniform',    label:'Uniform',  color:'#98a1ac',dash:'3 5'},
     {key:'SGS',        label:'SGS',      color:'#444e60'},

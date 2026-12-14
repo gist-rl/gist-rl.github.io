@@ -42,15 +42,16 @@ matchMedia('(max-width:800px)').addEventListener('change',()=>setMenu(false));
 new ResizeObserver(trackChapter).observe(one('main'));
 trackChapter();
 
-const paper=one('#paper-dialog');
-one('.paper-open').onclick=()=>{paper.showModal();paper.scrollTop=0};
+if(study.paperURL){
+  const paper=document.createElement('a');
+  paper.className='pill blue paper-open';
+  paper.href=study.paperURL;
+  paper.textContent='Paper';
+  paper.target='_blank';
+  paper.rel='noopener';
+  nav.after(paper);
+}
 all('.exit').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-paper.addEventListener('click',e=>{
-  if(e.target!==paper) return;
-  const r=paper.getBoundingClientRect();
-  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) paper.close();
-});
-one('#see-comparison').onclick=()=>{paper.close();renderDomain(2)};
 
 function renderDomain(i) {
   domain=i;
