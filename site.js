@@ -42,16 +42,6 @@ matchMedia('(max-width:800px)').addEventListener('change',()=>setMenu(false));
 new ResizeObserver(trackChapter).observe(one('main'));
 trackChapter();
 
-if(study.paperURL){
-  const placeholder=one('.paper-open');
-  const paper=document.createElement('a');
-  paper.className=placeholder.className;
-  paper.href=study.paperURL;
-  paper.textContent=placeholder.textContent;
-  paper.target='_blank';
-  paper.rel='noopener';
-  placeholder.replaceWith(paper);
-}
 all('.exit').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 function renderDomain(i) {

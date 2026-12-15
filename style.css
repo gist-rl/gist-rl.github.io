@@ -69,7 +69,6 @@ button{display:inline-flex;align-items:center;justify-content:center}
 .project-links{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px}
 .project-links .pill{height:36px;padding:0 18px;font-size:15px}
 .paper-open{border:1px solid currentColor}
-.paper-open:disabled{color:#727278;border-color:#d2d2d7;opacity:1;cursor:default}
 .reel{scroll-margin-top:calc(88px + env(safe-area-inset-top,0px))}
 @media(max-width:800px){
   .bar-inner{display:flex;justify-content:space-between;gap:8px;height:56px;width:90%}
