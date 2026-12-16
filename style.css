@@ -69,6 +69,10 @@ button{display:inline-flex;align-items:center;justify-content:center}
 .project-links{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px}
 .project-links .pill{height:36px;padding:0 18px;font-size:15px}
 .paper-open{border:1px solid currentColor}
+@media(min-width:801px) and (max-width:1060px){
+  .bar-inner{display:flex;justify-content:space-between;gap:14px}
+  #chapters{gap:clamp(14px,2vw,22px)}
+}
 .reel{scroll-margin-top:calc(88px + env(safe-area-inset-top,0px))}
 @media(max-width:800px){
   .bar-inner{display:flex;justify-content:space-between;gap:8px;height:56px;width:90%}
@@ -274,6 +278,19 @@ thead th{color:#545b65;font-size:14px}
 #signal-details tbody tr:last-child{color:#005cb7;background:#eaf4ff}
 
 .subtitle{font-size:clamp(22px,2.2vw,32px);line-height:1.25;letter-spacing:-.03em}
+/* The film loads on demand, independently of the looping galleries. */
+.motion-film{display:grid;align-items:center;min-height:min(100svh,1050px);padding:clamp(84px,11svh,128px) 0 clamp(14px,4svh,52px)}
+.film-frame{position:relative;overflow:hidden;isolation:isolate;background:#f5f5f7;border-radius:clamp(12px,1.45vw,24px);outline:1px solid #14192710}
+#motion-film{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#start-film{position:absolute;inset:0;width:100%;height:100%;align-items:flex-end;justify-content:flex-start;padding:2.6%}
+#start-film span{display:flex;align-items:center;gap:.55em;padding:.77em 1.15em;border-radius:40px;
+  color:white;background:#18181ce6;font-size:clamp(15px,1.42vw,22px);font-weight:520;letter-spacing:-.023em;
+  transition:background .2s}
+#start-film svg{width:.83em;height:.83em;fill:currentColor}
+#start-film:is(:hover,:focus-visible) span{background:var(--blue)}
+.film-frame:has(:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
+@media(max-aspect-ratio:1/1){.motion-film{min-height:0;padding-bottom:0}}
+@media(max-height:540px) and (orientation:landscape){.motion-film{padding:64px 0 0;min-height:0}}
 /* Independent, continuous galleries of simulation footage. */
 .clips{padding:clamp(87px,12svh,145px) 0 0;background:white}
 .reels,#credits{width:min(91vw,132svh,1320px);margin-inline:auto}
@@ -282,7 +299,7 @@ thead th{color:#545b65;font-size:14px}
 .reel-head h2{font-size:clamp(42px,min(5.4vw,7.8svh),76px)}
 .reel-head span{font-size:clamp(17px,min(1.58vw,2.4svh),24px);letter-spacing:-.026em;color:#75757a;font-weight:500}
 .reel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,.79vw,13px)}
-.clip-tile,.clip-slot{border-radius:clamp(9px,1vw,17px);overflow:hidden;background:#eef0f2;width:100%;aspect-ratio:16/9}
+.clip-tile{border-radius:clamp(9px,1vw,17px);overflow:hidden;background:#eef0f2;width:100%;aspect-ratio:16/9}
 .clip-tile{position:relative;display:block;text-align:left;isolation:isolate}
 .clip-tile:first-child{grid-area:span 2/span 2;aspect-ratio:auto;align-self:stretch}
 .clip-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
@@ -291,11 +308,10 @@ thead th{color:#545b65;font-size:14px}
   padding:13% 6% 5%;font-size:clamp(14px,1.22vw,19px);font-weight:510;letter-spacing:-.014em;
   opacity:0;transform:translateY(5px);transition:opacity .24s,transform .24s;
 }
-.clip-tile:first-child span{font-size:clamp(17px,1.65vw,25px);padding:11% 4% 3.6%}
+.reel:not(#franka) .clip-tile:first-child span{font-size:clamp(17px,1.65vw,25px);padding:11% 4% 3.6%}
 .clip-tile:is(:focus-visible,:hover) span{opacity:1;transform:none}
 #franka .reel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #franka .clip-tile{grid-area:auto;aspect-ratio:16/9}
-.clip-slot{background:linear-gradient(140deg,#f7f7f9,#f0f1f3)}
 
 #clip-viewer{
   width:min(1160px,94vw,calc((94dvh - 92px)*16 / 9));max-width:96vw;
@@ -317,6 +333,8 @@ thead th{color:#545b65;font-size:14px}
   .reels,#credits{width:92%}
   .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .clip-tile:first-child{grid-row:auto;aspect-ratio:16/9}
+  #franka .reel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #franka .clip-tile:first-child{grid-column:1/-1}
   .reel-head h2{font-size:clamp(30px,7.8vw,48px)}
   .reel-head span{font-size:clamp(14px,3.25vw,19px)}
   .reel-head{margin-bottom:16px}

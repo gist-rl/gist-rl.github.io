@@ -76,5 +76,18 @@ const clipCatalog={
       "name": "Bottle opening"
     }
   ],
-  "franka": []
+  "franka": [
+    {
+      "id": "01",
+      "name": "M16 nut threading"
+    },
+    {
+      "id": "02",
+      "name": "Peg insertion"
+    },
+    {
+      "id": "03",
+      "name": "Gear assembly"
+    }
+  ]
 };

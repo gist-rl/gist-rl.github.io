@@ -3,6 +3,7 @@
 (() => {
   'use strict';
   const viewer=one('#clip-viewer'),full=one('#clip-full');
+  const film=one('#motion-film'), start=one('#start-film');
   const mobile=matchMedia('(max-width: 800px), (pointer: coarse)');
   const previews=[],onScreen=new Set();
   let settleTimer;
@@ -11,6 +12,28 @@
   // A Blob gives its native controls a seekable source, including loop resets.
   const local=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const requests=new WeakMap();
+  // A deliberate tap starts the film with sound. Leave subsequent playback
+  // and seeking to native controls, including iOS fullscreen playback.
+  function cover(){
+    film.controls=false;
+    start.hidden=false;
+  }
+  cover();
+  start.onclick=()=>{
+    start.hidden=true;
+    film.controls=true;
+    film.focus({preventScroll:true});
+    film.play().catch(()=>{if(!film.error && film.currentTime===0)cover()});
+  };
+  film.addEventListener('ended',()=>{
+    const focused=document.activeElement===film;
+    film.load();
+    cover();
+    if(focused)start.focus({preventScroll:true});
+  });
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting && !document.fullscreenElement && !film.webkitDisplayingFullscreen)film.pause();
+  }).observe(film);
   function release(video){
     requests.get(video)?.abort();
     requests.delete(video);
@@ -81,12 +104,13 @@
   mobile.addEventListener('change',syncWall);
   motion.addEventListener('change',syncWall);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)full.pause();
+    if(document.hidden){full.pause();film.pause()}
     syncWall();
   });
   all('dialog').forEach(d=>new MutationObserver(syncWall).observe(d,{attributes:true,attributeFilter:['open']}));
 
   function openAt(index){
+    film.pause();
     const clips=clipCatalog[group];
     current=(index+clips.length)%clips.length;
     const item=clips[current];
@@ -106,20 +130,8 @@
   for(const [key,clips] of Object.entries(clipCatalog)){
     const section=one('#'+key),grid=section.querySelector('.reel-grid');
     const label=section.querySelector('h2').textContent;
-    const slots=key==='franka'?3:clips.length;
-    if(key==='franka'&&clips.length){
-      section.querySelector('.reel-head span').textContent=clips.length===3?'3 assembly tasks':clips.length+' of 3 clips';
-    }
-    for(let slot=1;slot<=slots;slot++){
-      const index=clips.findIndex(item=>Number(item.id)===slot);
-      if(index<0){
-        const empty=document.createElement('div');
-        empty.className='clip-slot';
-        empty.setAttribute('aria-hidden','true');
-        grid.append(empty);
-        continue;
-      }
-      const item=clips[index],src='assets/clips/'+key+'/'+item.id;
+    for(const [index,item] of clips.entries()){
+      const src='assets/clips/'+key+'/'+item.id;
       const button=document.createElement('button');
       button.type='button';
       button.className='clip-tile';

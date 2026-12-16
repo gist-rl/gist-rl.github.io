@@ -40,6 +40,7 @@
         <a href="#method">Method</a>
         <a href="#results">Results</a>
         <a href="#evidence">Evidence</a>
+        <a href="#film">Film</a>
         <a href="#clips">Clips</a>
       </nav>
       <div class="project-links">
@@ -123,6 +124,22 @@
       </figure>
     </section>
 
+    <section class="motion-film" id="film" aria-labelledby="film-title">
+      <div class="reels">
+        <div class="reel-head"><h2 id="film-title">GIST in motion</h2><span>1:18</span></div>
+        <div class="film-frame">
+          <video id="motion-film" controls playsinline preload="none" width="1920" height="1080"
+                 src="assets/film/motion.mp4" poster="assets/film/motion.webp"
+                 aria-label="An illustration of how GIST shares feedback across tasks, followed by ANYmal-D, SharpaWave and Franka simulations. Instrumental music.">
+            <a href="assets/film/motion.mp4">Watch GIST in motion</a>
+          </video>
+          <button type="button" id="start-film" hidden aria-label="Play GIST in motion" aria-controls="motion-film">
+            <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2a1 1 0 0 1 1.5-.87l10 6a1 1 0 0 1 0 1.74l-10 6A1 1 0 0 1 3 14Z"/></svg>Play film</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="clips" id="clips" aria-label="Simulation clips">
       <div class="reels">
         <section id="anymal" class="reel" aria-labelledby="anymal-title">
@@ -134,7 +151,7 @@
           <div class="reel-grid"></div>
         </section>
         <section id="franka" class="reel" aria-labelledby="franka-title">
-          <div class="reel-head"><h2 id="franka-title">Franka</h2><span>3 clips in progress</span></div>
+          <div class="reel-head"><h2 id="franka-title">Franka</h2><span>3 assembly tasks</span></div>
           <div class="reel-grid"></div>
         </section>
       </div>
