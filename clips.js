@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const viewer=one('#clip-viewer'),full=one('#clip-full');
-  const film=one('#motion-film'), start=one('#start-film');
+  const film=one('#motion-film');
   const mobile=matchMedia('(max-width: 800px), (pointer: coarse)');
   const previews=[],onScreen=new Set();
   let settleTimer;
@@ -12,28 +12,49 @@
   // A Blob gives its native controls a seekable source, including loop resets.
   const local=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const requests=new WeakMap();
-  // A deliberate tap starts the film with sound. Leave subsequent playback
-  // and seeking to native controls, including iOS fullscreen playback.
-  function cover(){
-    film.controls=false;
-    start.hidden=false;
+  // Start only on arrival. A quick jump to a later section should not fetch the movie.
+  let inView=false, userPaused=false, resumeTimer;
+  function isExpanded(){
+    return document.fullscreenElement===film || film.webkitDisplayingFullscreen ||
+           document.pictureInPictureElement===film;
   }
-  cover();
-  start.onclick=()=>{
-    start.hidden=true;
-    film.controls=true;
-    film.focus({preventScroll:true});
-    film.play().catch(()=>{if(!film.error && film.currentTime===0)cover()});
-  };
-  film.addEventListener('ended',()=>{
-    const focused=document.activeElement===film;
-    film.load();
-    cover();
-    if(focused)start.focus({preventScroll:true});
+  function syncFilm(){
+    clearTimeout(resumeTimer);
+    if(isExpanded())return;
+    if(!inView || document.hidden || one('dialog[open]')){
+      film.pause();
+      return;
+    }
+    if(!film.paused || userPaused || motion.matches)return;
+    resumeTimer=setTimeout(()=>{
+      if(!film.paused || userPaused || isExpanded())return;
+      film.muted=true;
+      // Native controls stay available if autoplay is blocked.
+      film.play().catch(()=>{});
+    },150);
+  }
+  film.addEventListener('play',()=>{userPaused=false});
+  film.addEventListener('pause',()=>{
+    if(!film.ended && inView && !document.hidden && !one('dialog[open]'))userPaused=true;
   });
-  new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting && !document.fullscreenElement && !film.webkitDisplayingFullscreen)film.pause();
-  }).observe(film);
+  new IntersectionObserver(entries=>{
+    const entry=entries[entries.length-1];
+    const visible=entry.isIntersecting && entry.intersectionRatio >= (inView ? .2 : .55);
+    if(visible===inView)return;
+    inView=visible;
+    syncFilm();
+  },{threshold:[0,.2,.55]}).observe(film);
+  document.addEventListener('visibilitychange',syncFilm);
+  document.addEventListener('fullscreenchange',syncFilm);
+  film.addEventListener('webkitendfullscreen',syncFilm);
+  film.addEventListener('leavepictureinpicture',syncFilm);
+  motion.addEventListener('change',()=>{
+    if(motion.matches)film.pause();
+    else syncFilm();
+  });
+  for(const dialog of all('dialog')){
+    new MutationObserver(syncFilm).observe(dialog,{attributes:true,attributeFilter:['open']});
+  }
   function release(video){
     requests.get(video)?.abort();
     requests.delete(video);
@@ -104,13 +125,12 @@
   mobile.addEventListener('change',syncWall);
   motion.addEventListener('change',syncWall);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){full.pause();film.pause()}
+    if(document.hidden)full.pause();
     syncWall();
   });
   all('dialog').forEach(d=>new MutationObserver(syncWall).observe(d,{attributes:true,attributeFilter:['open']}));
 
   function openAt(index){
-    film.pause();
     const clips=clipCatalog[group];
     current=(index+clips.length)%clips.length;
     const item=clips[current];
